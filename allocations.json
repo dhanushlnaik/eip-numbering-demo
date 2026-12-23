@@ -18,5 +18,15 @@
     "assigned_at": "2026-12-23T05:44:57+00:00",
     "status": "Allocated",
     "notes": "anti-sniping offset +5 over 8531"
+  },
+  {
+    "number": 8540,
+    "pr_url": "https://github.com/dhanushlnaik/eip-numbering-demo/pull/4",
+    "proposal_type": "ERC",
+    "author": "dhanushlnaik",
+    "assigned_by": "eth-bot",
+    "assigned_at": "2026-12-23T06:27:48+00:00",
+    "status": "Allocated",
+    "notes": "anti-sniping offset +4 over 8536"
   }
 ]
