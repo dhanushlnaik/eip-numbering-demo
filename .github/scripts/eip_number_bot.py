@@ -348,6 +348,10 @@ def handle_issue_comment(repo: str, event: dict[str, Any], token: str) -> None:
     if "pull_request" not in issue:
         return
     body = event.get("comment", {}).get("body", "").strip()
+    if re.match(r"^@eth-bot\s+check\b", body, re.IGNORECASE):
+        _, pr = gh_request("GET", f"/repos/{repo}/pulls/{issue['number']}", token)
+        handle_pull_request(repo, {"action": "opened", "pull_request": pr}, token)
+        return
     m = re.match(r"^@eth-bot\s+reassign(?:\s+(.*))?$", body, re.IGNORECASE)
     if not m:
         return
@@ -414,6 +418,11 @@ def main() -> int:
         handle_pull_request(repo, event, token)
     elif event_name == "issue_comment":
         handle_issue_comment(repo, event, token)
+    elif event_name == "workflow_dispatch":
+        pr_num = (event.get("inputs") or {}).get("pr_number")
+        if pr_num:
+            _, pr = gh_request("GET", f"/repos/{repo}/pulls/{int(pr_num)}", token)
+            handle_pull_request(repo, {"action": "opened", "pull_request": pr}, token)
     return 0
 
 
