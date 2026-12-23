@@ -2,3 +2,4 @@
 
 | Number | PR URL | Type | Author | Assigned by | Status | Assigned at | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 8531 | https://github.com/dhanushlnaik/eip-numbering-demo/pull/1 | ERC | @dhanushlnaik | eth-bot | Allocated | 2026-12-23T05:32:59+00:00 | anti-sniping offset +4 over 8527 |
