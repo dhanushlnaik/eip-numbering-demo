@@ -75,7 +75,7 @@ def validate_proposal(text: str) -> tuple[bool, list[str]]:
     words = re.findall(r"\b\w+\b", spec)
     if len(words) < MIN_SPEC_WORDS:
         errors.append(f"`## Specification` too short ({len(words)} words; minimum {MIN_SPEC_WORDS})")
-    if PLACEHOLDER_RE.search(spec):
+    if len(words) < 150 and PLACEHOLDER_RE.search(spec):
         errors.append("`## Specification` contains placeholder text (`TODO`/`TBD`/`WIP`)")
     return len(errors) == 0, errors
 

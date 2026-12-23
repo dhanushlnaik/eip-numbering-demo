@@ -32,4 +32,5 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           GITHUB_EVENT_PATH: ${{ github.event_path }}
+          COOLDOWN_DAYS: "0" # 0 for multi-PR demo; 7 in production
         run: python3 .github/scripts/eip_number_bot.py
