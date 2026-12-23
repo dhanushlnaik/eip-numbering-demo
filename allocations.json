@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "number": 8531,
+    "pr_url": "https://github.com/dhanushlnaik/eip-numbering-demo/pull/1",
+    "proposal_type": "ERC",
+    "author": "dhanushlnaik",
+    "assigned_by": "eth-bot",
+    "assigned_at": "2026-12-23T05:32:59+00:00",
+    "status": "Allocated",
+    "notes": "anti-sniping offset +4 over 8527"
+  }
+]
